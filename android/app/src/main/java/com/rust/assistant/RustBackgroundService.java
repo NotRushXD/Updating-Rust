@@ -244,7 +244,7 @@ public class RustBackgroundService extends Service {
         }
 
         // Connected call ended: "Call Disconnected" + summary
-        if (durationSec > 0 || (wasAnswered && durationSec < 0)) {
+        if (durationSec > 0) {
             long secs = durationSec > 0 ? durationSec : elapsedMs / 1000L;
             String msg = (wasOutgoing ? "Outgoing" : "Incoming") + " call with " + who
                 + ", " + (secs / 60) + "m " + (secs % 60) + "s, ended "
